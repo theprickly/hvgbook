@@ -364,11 +364,19 @@ td:has(> a[href^="/?="], > a[href^="/search.php?p="]) {
 td:has(> a[href^="/?="], > a[href^="/search.php?p="]) > b:first-of-type {
   color: var(--text);
 }
+/* One line on desktop, as before: 25+ page numbers must fit, so the
+   buttons are only as wide as their number plus a little air. */
+td:has(> a[href^="/?="], > a[href^="/search.php?p="]) {
+  word-spacing: -.12em;
+}
 td:has(> a[href^="/?="], > a[href^="/search.php?p="]) > a,
 td:has(> a[href^="/?="], > a[href^="/search.php?p="]) > b:not(:first-of-type) {
   display: inline-block;
-  min-width: 2rem;
-  padding: 0 .35rem;
+  box-sizing: border-box;
+  font-size: 0.8125rem;
+  min-width: 1.6em;
+  padding: 0 .25em;
+  word-spacing: normal;
   border-radius: var(--r);
   line-height: 2rem;
   text-align: center;
@@ -1147,6 +1155,19 @@ body > a[href="/"] {
 }
 
 /* Windows high-contrast mode drops backgrounds: keep states visible. */
+/* Small laptops (up to ~1150px): 25+ page numbers need the whole width,
+   so the avatars toggle moves under the pages instead of beside them. */
+@media (max-width: 72em) {
+  center > table[width="98%"]:has(form[name="view_avtr"], form[name="num"], form[name="chkfor"]),
+  center > table[width="98%"]:has(form[name="view_avtr"], form[name="num"], form[name="chkfor"]) > tbody,
+  center > table[width="98%"]:has(form[name="view_avtr"], form[name="num"], form[name="chkfor"]) > tbody > tr,
+  center > table[width="98%"]:has(form[name="view_avtr"], form[name="num"], form[name="chkfor"]) > tbody > tr > td {
+    display: block;
+    width: auto;
+    text-align: left !important;
+  }
+}
+
 /* Very narrow phones: a third of the width is too little for
    "Пароль + запомнить", so labels go beside the fields, one per line. */
 @media (max-width: 22.5em) {
