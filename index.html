@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гостевая книга: CSS до и после</title>
+<meta name="claude:search" content="Сравнение старой и обновлённой вёрстки гостевой книги: та же страница с прежним и с новым CSS. Переключатели «До / После» и «Десктоп / Телефон», выбор страницы: главная в трёх видах, тема, поиск. Похоже на стенд для показа редизайна заказчику.">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#dcdcdc;color:#111;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{background:#14207a;color:#fff;padding:.9rem 1rem .8rem}
+h1{margin:0 0 .25rem;font-size:20px;line-height:1.2}
+header p{margin:0;max-width:62rem;color:#dfe3ff;font-size:14px}
+.bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;padding:.55rem 1rem;background:#fff;border-bottom:1px solid #bdbdbd}
+.seg{display:inline-flex;border:1px solid #14207a;border-radius:6px;overflow:hidden}
+.seg button{font:inherit;min-height:36px;padding:.3rem .9rem;border:0;background:#fff;color:#14207a;cursor:pointer}
+.seg button+button{border-left:1px solid #14207a}
+.seg button[aria-pressed=true]{background:#14207a;color:#fff;font-weight:600}
+button:focus-visible,select:focus-visible{outline:3px solid #3b6fd8;outline-offset:2px}
+label{display:inline-flex;gap:.4rem;align-items:center}
+select{font:inherit;font-size:16px;min-height:36px;padding:.2rem .4rem;border:1px solid #8a8a8a;border-radius:6px;background:#fff}
+.note{margin:0;padding:.5rem 1rem;background:#fff8d6;border-bottom:1px solid #e3d79a;font-size:13px}
+.stage{display:flex;justify-content:center}
+iframe{display:block;border:0;background:#f9f9f9;width:100%;height:calc(100vh - 9rem);min-height:480px}
+.phone .stage{padding:1rem 0}
+.phone iframe{width:390px;max-width:100%;height:820px;border-radius:18px;box-shadow:0 0 0 10px #222}
+</style>
+</head>
+<body>
+<header>
+  <h1>Гостевая книга Хренового сайта: вёрстка до и после</h1>
+  <p>Те же страницы, та же разметка. Отличается только один файл стилей — <b>mobile.css</b>. Переключайте «До» и «После», чтобы сравнить.</p>
+</header>
+<div class="bar">
+  <div class="seg" role="group" aria-label="Версия">
+    <button data-mode="before">До</button><button data-mode="after">После</button>
+  </div>
+  <div class="seg" role="group" aria-label="Устройство">
+    <button data-dev="desktop">Десктоп</button><button data-dev="phone">Телефон</button>
+  </div>
+  <label>Страница
+    <select id="page">
+      <option value="index.html">Главная (с аватарами)</option>
+      <option value="simple.html">Главная — вид «простая»</option>
+      <option value="forum.html">Главная — вид «форум»</option>
+      <option value="page2.html">Страница 2</option>
+      <option value="re.html">Тема и ответы</option>
+      <option value="search.html">Поиск</option>
+      <option value="search-results.html">Результаты поиска</option>
+    </select>
+  </label>
+</div>
+<p class="note">Это копия страниц для показа: формы и ссылки здесь не работают. Фотографии участников заменены серыми заглушками тех же размеров (на них подписан исходный размер), потому что сторонние картинки здесь не загружаются.</p>
+<div class="stage"><iframe id="f" title="Страница гостевой книги"></iframe></div>
+<script>
+{
+  const f = document.getElementById('f'), sel = document.getElementById('page');
+  let st = { mode: 'after', dev: 'desktop', page: 'index.html' };
+  try { Object.assign(st, JSON.parse(localStorage.getItem('hvgDemo') || '{}')); } catch (e) {}
+  if (window.innerWidth < 700 && !localStorage.getItem('hvgDemo')) st.dev = 'phone';
+  function render() {
+    try { localStorage.setItem('hvgDemo', JSON.stringify(st)); } catch (e) {}
+    document.body.classList.toggle('phone', st.dev === 'phone');
+    document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === st.mode));
+    document.querySelectorAll('[data-dev]').forEach(b => b.setAttribute('aria-pressed', b.dataset.dev === st.dev));
+    sel.value = st.page;
+    f.src = st.mode + '/' + st.page;
+  }
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { st.mode = b.dataset.mode; render(); }));
+  document.querySelectorAll('[data-dev]').forEach(b => b.addEventListener('click', () => { st.dev = b.dataset.dev; render(); }));
+  sel.addEventListener('change', () => { st.page = sel.value; render(); });
+  // Keep the copy inert: no form leaves, no link opens, no popups.
+  f.addEventListener('load', () => {
+    let d;
+    try { d = f.contentDocument; } catch (e) { return; }
+    if (!d) return;
+    try { f.contentWindow.open = () => null; } catch (e) {}
+    d.addEventListener('submit', e => e.preventDefault(), true);
+    d.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href], area[href]');
+      if (a && !/^javascript:/i.test(a.getAttribute('href'))) e.preventDefault();
+    }, true);
+  });
+  render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,472 @@
+/* hvgbook.net - load after ind.css or the page's inline stylesheet. */
+@media screen and (max-width: 960px) {
+  body {
+    margin: 0;
+    padding: 0 0.625rem 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  nobr,
+  td[nowrap] {
+    white-space: normal;
+  }
+
+  table,
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
+  img:not([usemap]),
+  video {
+    height: auto;
+  }
+
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  input:not([type="hidden"]),
+  select,
+  textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+    font-size: 1rem;
+  }
+
+  input:is([type="text"], [type="password"]),
+  select {
+    min-height: 2.75rem;
+  }
+
+  input:is([type="submit"], [type="button"]),
+  button {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  input:is([type="radio"], [type="checkbox"]) {
+    width: 1.125rem;
+    height: 1.125rem;
+    vertical-align: middle;
+  }
+
+  :is(a, input, textarea, select, button):focus-visible {
+    outline: 2px solid #000066;
+    outline-offset: 2px;
+  }
+
+  /* The same header table is emitted by the book, replies, search and users. */
+  center > table[width="97%"]:has(a[href*="board.hvgbook.net"]) {
+    width: 100%;
+    margin-block: 0.5rem;
+  }
+
+  center > table[width="97%"]:has(a[href*="board.hvgbook.net"]) :is(tbody, tr, td) {
+    display: block;
+    height: auto !important;
+    text-align: center;
+  }
+
+  center > table[width="97%"]:has(a[href*="board.hvgbook.net"]) td:not(:has(a)) {
+    display: none;
+  }
+
+  center > table[width="97%"]:has(a[href*="board.hvgbook.net"]) a,
+  center > table[width="98%"] td:has(> a[href^="/?="]) > a,
+  .tdp6 > a[href^="re.php?"] {
+    display: inline-block;
+    padding: 0.5rem 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+
+  center > table[width="98%"]:has(input[name="va"], input[type="text"][name="num"]) {
+    display: block;
+    width: 100%;
+  }
+
+  center > table[width="98%"]:has(input[name="va"], input[type="text"][name="num"])
+    :is(tbody, tr) {
+    display: block;
+  }
+
+  center > table[width="98%"]:has(input[name="va"], input[type="text"][name="num"])
+    > tbody > tr > td {
+    display: block;
+    width: auto;
+    text-align: center;
+  }
+
+  /* The browser places the home page's form outside its table. Use its fields
+     to match the table in both the home page and the reply page. */
+  table[bgcolor="silver"]:has(textarea.inputmes) {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) > tbody {
+    display: block;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) > tbody > tr {
+    display: grid;
+    grid-template-columns: minmax(0, 6rem) minmax(0, 1fr);
+    align-items: center;
+    padding: 0.25rem;
+    border-bottom: 1px solid silver;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) > tbody > tr > td {
+    width: auto;
+    min-width: 0;
+    padding: 0.25rem;
+  }
+
+  /* The two rows with three label/field pairs can share one line of labels
+     and one line of fields. The DOM and tab order still run pair by pair. */
+  table[bgcolor="silver"]:has(textarea.inputmes) > tbody > tr:has(> .tdf1:nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    align-items: start;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) > tbody > tr > .tdf1:not([colspan]) {
+    font-size: 0.875rem;
+    text-align: left;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) > tbody > tr > td:has(
+    > input[type="text"], > nobr > input[type="text"],
+    > nobr > input[type="password"], > textarea
+  ) {
+    font-size: 0; /* Discard the space before the field from the legacy markup. */
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) :is(
+    input[type="text"], input[type="password"], textarea
+  ) {
+    width: 100%;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) textarea {
+    display: block;
+    height: 6rem;
+    min-height: 6rem;
+    resize: vertical;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) :is(
+    span:has(input[name="apar"]), nobr:has(input[name="tem"]) > span,
+    .tdf1 > nobr > span
+  ) {
+    font-size: 0.875rem !important;
+    line-height: 1.4 !important;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) span:has(input[name="apar"]) {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.8125rem !important;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) > tbody > tr:has(> td > textarea),
+  table[bgcolor="silver"]:has(textarea.inputmes) td:has(+ td > textarea) > nobr {
+    display: block;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) td:has(+ td > textarea) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 0.5rem;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) > tbody > tr > td:has(> textarea) {
+    display: block;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) td:has(+ td > textarea) br {
+    display: none;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) td:has(+ td > textarea) > nobr > span {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0 0.625rem;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) td:has(+ td > textarea) > nobr a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) + br + br {
+    display: none;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) > tbody > tr > td[rowspan] {
+    display: none;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) > tbody > tr > td:has(> table) {
+    grid-column: 1 / -1;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) td > table:has(img[usemap], .but2),
+  table[bgcolor="silver"]:has(textarea.inputmes) td > table:has(img[usemap], .but2) > tbody {
+    display: block;
+    width: 100%;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) td > table:has(img[usemap], .but2) tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) td > table:has(img[usemap], .but2) td {
+    width: auto;
+    height: auto;
+    min-width: 0;
+    text-align: left;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) td:has(img[usemap]):not(:has(table)) {
+    flex: 1 0 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+    padding-bottom: 0.375rem;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) td:has(img[usemap]):not(:has(table)) + td {
+    margin-inline-start: auto;
+  }
+
+  /* The view options are emitted as separate cells for each radio and text. */
+  table[bgcolor="silver"]:has(textarea.inputmes) td > table:has(.but2)
+    tr:has(> td > input[name="sort"]) {
+    display: grid;
+    grid-template-columns: max-content 1fr max-content 1.35fr max-content 0.8fr;
+    gap: 0.125rem 0.25rem;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) tr:has(> td > input[name="sort"])
+    > :is(.te, .tdf4) {
+    grid-column: 1 / -1;
+    border: 0;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) tr:has(> td > input[name="sort"])
+    > .te:has(input[name="notice"]) {
+    grid-column: 1 / 5;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) tr:has(> td > input[name="sort"])
+    > #tdf3:has(+ td > input[name="sort"]) {
+    grid-column: 5 / -1;
+    justify-self: end;
+  }
+
+  table[bgcolor="silver"]:has(textarea.inputmes) tr:has(> td > input[name="sort"])
+    > .tdf4 {
+    justify-self: end;
+  }
+
+  /* The clickable AREA coordinates use the image's original pixel dimensions. */
+  img[usemap] {
+    display: block;
+    max-width: none;
+    margin-block: 0.375rem;
+  }
+
+  .but,
+  .but2 {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+  }
+
+  .but2 {
+    width: auto !important;
+    margin-block: 0.125rem;
+    font-size: 0.8125rem;
+  }
+
+  #b1,
+  #b2 {
+    width: auto;
+    font-size: 0.875rem;
+  }
+
+  /* With avatars, an author cell spans the post and its reply link. */
+  table:has(> tbody > tr > .tda1 + .tdp9),
+  table:has(> tbody > tr > .tda1 + .tdp9) > tbody,
+  table:has(> tbody > tr > .tda1 + .tdp9) > tbody > tr,
+  table:has(> tbody > tr > .tda1 + .tdp9) > tbody > tr > td {
+    display: block;
+    width: auto;
+  }
+
+  table:has(> tbody > tr > .tda1 + .tdp9) {
+    width: 100%;
+    text-align: left;
+  }
+
+  .tda1#ta1 {
+    padding: 0.5rem;
+    border: 1px solid #aaa;
+  }
+
+  .tda1 .i1 {
+    max-width: 4rem;
+    max-height: 4rem;
+    object-fit: contain;
+  }
+
+  .tda1 a:any-link,
+  .f4 a:any-link {
+    font-size: 0.875rem;
+  }
+
+  td.tdp9 {
+    border: 0;
+  }
+
+  td.tdp9 > table,
+  table:has(> tbody > tr > .tdp3) {
+    width: 100%;
+  }
+
+  .tda7,
+  .tdp8 {
+    font-size: 0.9375rem;
+    padding: 0.5rem;
+  }
+
+  /* Give timestamps enough room on the subject row, wrapping the whole
+     timestamp onto a separate line when the subject needs the width. */
+  .tdp9 > table > tbody > tr:has(> .tda7) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    border-bottom: 1px dashed silver;
+  }
+
+  .tdp9 > table > tbody > tr:has(> .tda7) > td[width="1%"] {
+    display: none;
+  }
+
+  .tda7 {
+    flex: 1 1 11rem;
+    min-width: 0;
+    border-bottom: 0;
+  }
+
+  .tda6 {
+    width: auto;
+    padding: 0.375rem 0.5rem;
+    text-align: right;
+  }
+
+  .tda6#ta6 {
+    margin-inline-start: auto;
+  }
+
+  .tda6 nobr,
+  #tdp2 nobr {
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  #tdp2 {
+    padding: 0.375rem 0.5rem;
+  }
+
+  .tda5,
+  .tdp3,
+  .tdp5,
+  .tf2 {
+    padding: 0.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  .da8 {
+    padding-inline: 0.5rem;
+  }
+
+  .tdp5 {
+    margin: 0;
+  }
+
+  .tdp5 li {
+    list-style-position: inside;
+  }
+
+  .tdp6 {
+    padding: 0.25rem 0.5rem;
+  }
+
+  .tdp6#t6 {
+    border: 0;
+    margin-bottom: 0.625rem;
+  }
+
+  /* Search, sign-in and related dialogs use their own inline stylesheets. */
+  table:has(input[name="keywords"]) > tbody > tr:has(input[name="keywords"], input[name="wh"]) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  table:has(input[name="keywords"]) > tbody,
+  table:has(input[name="keywords"]) {
+    display: block;
+    width: 100%;
+  }
+
+  table:has(input[name="keywords"]) > tbody > tr:not(:has(input[name="keywords"], input[name="wh"])),
+  table:has(input[name="keywords"]) > tbody > tr:not(:has(input[name="keywords"], input[name="wh"])) > td {
+    display: block;
+  }
+
+  table:has(input[name="keywords"]) > tbody > tr:has(input[name="keywords"], input[name="wh"]) > td {
+    flex: 1 1 14rem;
+    min-width: 0;
+    text-align: left;
+  }
+
+  table:has(input[name="keywords"]) input[type="text"] {
+    width: 100%;
+  }
+
+  table:has(> tbody > tr > form:is([name="entform"], [name="regform"])) {
+    table-layout: fixed;
+  }
+
+  table:has(> tbody > tr > form:is([name="entform"], [name="regform"])) td {
+    padding: 0.375rem;
+    font-size: 0.875rem !important;
+  }
+
+  /* Keep multi-column lists together and scroll them within their own area. */
+  table:has(> tbody > tr > td.t2[width="30%"]),
+  table:has(> tbody > tr > td.t1 + td.t2 + td.t3) {
+    display: block;
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  table:has(> tbody > tr > td.t2[width="30%"]) > tbody,
+  table:has(> tbody > tr > td.t1 + td.t2 + td.t3) > tbody {
+    min-width: 35rem;
+  }
+}
